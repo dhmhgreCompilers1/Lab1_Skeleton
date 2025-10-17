@@ -13,8 +13,8 @@ FILE* yyin;
 char* yytext;
 int yyleng;
 FileBuffer fb;
-#define INTEGER 1
-#define VARIABLE_NAME 2
+#define INTEGER 2
+#define VARIABLE_NAME 1
 #define BUFFERSIZE 1024
 
 
@@ -138,10 +138,10 @@ void main(int argc, char* argv[]){
 	while ((token=yylex())!= 0)	{
 		switch (token){
 		case INTEGER:
-			printf("Match: INTEGER\n (%s)",yytext);
+			printf("Match: INTEGER (%s) \n",yytext);
 			break;
 		case VARIABLE_NAME:
-			printf("Match: VARIABLE NAME\n (%s)", yytext);
+			printf("Match: VARIABLE NAME (%s) \n", yytext);
 			break;
 			default:
 				;
